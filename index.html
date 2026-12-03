@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#152c3c">
+  <title>Rocky's Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="gameCanvas" aria-label="Rocky's Adventure game world"></canvas>
+    <div class="canvas-shade" aria-hidden="true"></div>
+
+    <button id="quickMuteBtn" class="round-button quick-mute" type="button" aria-label="Mute audio" title="Mute audio">
+      <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5-1.5a6 6 0 010 9m2.5-11.5a9.5 9.5 0 010 14"/></svg>
+      <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12 0l5 6m0-6l-5 6"/></svg>
+    </button>
+
+    <section id="mainMenu" class="screen menu-screen">
+      <div class="menu-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A POCKET-SIZED PLATFORMER</div>
+        <h1><span>ROCKY'S</span>ADVENTURE</h1>
+        <p class="menu-tagline">Little hero. Big world.<br>One more jump.</p>
+        <div class="menu-actions">
+          <button id="playBtn" class="button button-primary button-large" type="button">
+            <span class="play-triangle" aria-hidden="true"></span>
+            <span>PLAY ADVENTURE</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <div class="button-row">
+            <button id="levelsBtn" class="button button-secondary" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+              LEVELS
+            </button>
+            <button id="settingsBtn" class="button button-secondary" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 100 8 4 4 0 000-8z"/><path d="M4.9 4.9l2.1 2.1m10 0l2.1-2.1m0 14.2l-2.1-2.1m-10 0l-2.1 2.1M2 12h3m14 0h3M12 2v3m0 14v3"/></svg>
+              SETTINGS
+            </button>
+          </div>
+        </div>
+        <div class="menu-features">
+          <span><b>10</b> handcrafted worlds</span>
+          <span class="feature-divider"></span>
+          <span><b>∞</b> second chances</span>
+        </div>
+      </div>
+      <div class="menu-controls-hint">
+        <span class="key-group"><kbd>A</kbd><kbd>D</kbd> MOVE</span>
+        <span class="key-group"><kbd>SPACE</kbd> JUMP</span>
+        <span class="hint-touch">TOUCH CONTROLS INCLUDED</span>
+      </div>
+    </section>
+
+    <section id="levelScreen" class="screen panel-screen hidden" aria-labelledby="levelSelectTitle">
+      <div class="panel-header">
+        <button id="levelsBackBtn" class="back-button" type="button" aria-label="Back to main menu">← <span>BACK</span></button>
+        <div class="panel-heading">
+          <span class="eyebrow">CHOOSE YOUR PATH</span>
+          <h2 id="levelSelectTitle">World Map</h2>
+        </div>
+        <div id="totalStars" class="total-stars"><span>★</span> 0 / 30</div>
+      </div>
+      <div id="levelGrid" class="level-grid"></div>
+      <p class="panel-footnote">Finish a world to unlock the next adventure.</p>
+    </section>
+
+    <section id="settingsScreen" class="screen panel-screen hidden" aria-labelledby="settingsTitle">
+      <div class="settings-card">
+        <button id="settingsBackBtn" class="back-button" type="button" aria-label="Back to main menu">← <span>BACK</span></button>
+        <span class="eyebrow">MAKE IT YOURS</span>
+        <h2 id="settingsTitle">Settings</h2>
+        <div class="setting-row">
+          <div><strong>Background music</strong><small>A gentle soundtrack for the journey</small></div>
+          <button id="musicToggle" class="toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle background music"><span></span></button>
+        </div>
+        <div class="setting-row">
+          <div><strong>Sound effects</strong><small>Jumps, coins and little victories</small></div>
+          <button id="sfxToggle" class="toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle sound effects"><span></span></button>
+        </div>
+        <div class="setting-row volume-row">
+          <div><strong>Volume</strong><small>Set the perfect adventure level</small></div>
+          <div class="volume-control"><input id="volumeSlider" type="range" min="0" max="100" value="65" aria-label="Audio volume"><output id="volumeValue">65%</output></div>
+        </div>
+        <div class="controls-card">
+          <span class="eyebrow">HOW TO PLAY</span>
+          <div><span>Move</span><span><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd></span></div>
+          <div><span>Jump</span><span><kbd>W</kbd><kbd>↑</kbd><kbd>SPACE</kbd></span></div>
+          <div><span>Pause</span><span><kbd>ESC</kbd></span></div>
+          <p>Land on enemies to bounce them away. Hold jump for extra height.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hud" class="hud hidden" aria-label="Game status">
+      <div class="hud-left">
+        <div class="hud-chip level-chip"><span id="hudLevelNumber">01</span><div><small id="hudTheme">CARTOON CITY</small><strong id="hudLevelName">First Steps</strong></div></div>
+        <div class="hud-chip coin-chip"><span class="coin-icon"></span><strong id="hudCoins">0</strong><small id="hudCoinTotal">/ 0</small></div>
+        <div class="hud-chip time-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><strong id="hudTime">0:00</strong></div>
+      </div>
+      <div class="progress-wrap"><div class="progress-label"><span>START</span><span>GOAL</span></div><div class="progress-track"><div id="progressFill"></div><span id="progressMarker"></span></div></div>
+      <button id="pauseBtn" class="round-button pause-button" type="button" aria-label="Pause game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button>
+    </section>
+
+    <div id="levelIntro" class="level-intro hidden" aria-live="polite"><span id="introNumber">LEVEL 01</span><strong id="introName">First Steps</strong><small id="introTheme">CARTOON CITY</small></div>
+    <div id="toast" class="toast hidden" aria-live="polite"></div>
+
+    <section id="pauseOverlay" class="modal-overlay hidden" aria-labelledby="pauseTitle">
+      <div class="modal-card pause-card">
+        <span class="eyebrow">TAKE A BREATHER</span>
+        <h2 id="pauseTitle">Paused</h2>
+        <p>The adventure will wait for you.</p>
+        <button id="resumeBtn" class="button button-primary" type="button"><span class="play-triangle"></span>RESUME</button>
+        <button id="pauseRestartBtn" class="button button-secondary" type="button">RESTART LEVEL</button>
+        <button id="pauseMenuBtn" class="text-button" type="button">MAIN MENU</button>
+      </div>
+    </section>
+
+    <section id="completeOverlay" class="modal-overlay hidden" aria-labelledby="completeTitle">
+      <div class="modal-card complete-card">
+        <div class="completion-ribbon">WORLD COMPLETE</div>
+        <span class="eyebrow">NICE WORK, ROCKY!</span>
+        <h2 id="completeTitle">Level Completed</h2>
+        <div id="completeStars" class="complete-stars" aria-label="Star rating"><span>★</span><span>★</span><span>★</span></div>
+        <div class="result-stats">
+          <div><span class="stat-icon coin-icon"></span><strong id="resultCoins">0 / 0</strong><small>COINS</small></div>
+          <div><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><strong id="resultTime">0:00</strong><small>TIME</small></div>
+          <div><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg><strong id="resultBest">NEW!</strong><small>BEST</small></div>
+        </div>
+        <p id="resultMessage" class="result-message">A sparkling run!</p>
+        <button id="nextLevelBtn" class="button button-primary" type="button">NEXT LEVEL <span class="button-arrow">→</span></button>
+        <div class="button-row centered"><button id="completeRestartBtn" class="text-button" type="button">PLAY AGAIN</button><button id="completeMenuBtn" class="text-button" type="button">WORLD MAP</button></div>
+      </div>
+    </section>
+
+    <section id="gameOverOverlay" class="modal-overlay hidden" aria-labelledby="gameOverTitle">
+      <div class="modal-card gameover-card">
+        <div class="oops-mark" aria-hidden="true">!</div>
+        <span class="eyebrow">NOT QUITE</span>
+        <h2 id="gameOverTitle">One more try?</h2>
+        <p id="deathReason">That gap was a little too wide.</p>
+        <button id="restartBtn" class="button button-primary" type="button">RESTART LEVEL <span class="button-arrow">↻</span></button>
+        <button id="gameOverMenuBtn" class="text-button" type="button">MAIN MENU</button>
+        <small class="shortcut-hint">Press R to restart</small>
+      </div>
+    </section>
+
+    <div id="mobileControls" class="mobile-controls hidden" aria-label="Touch controls">
+      <div class="move-controls"><button id="leftBtn" type="button" aria-label="Move left">←</button><button id="rightBtn" type="button" aria-label="Move right">→</button></div>
+      <button id="jumpBtn" class="jump-control" type="button" aria-label="Jump"><span>↑</span><small>JUMP</small></button>
+    </div>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="physics.js"></script>
+  <script src="player.js"></script>
+  <script src="obstacles.js"></script>
+  <script src="levels.js"></script>
+  <script src="ui.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
